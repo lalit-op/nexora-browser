@@ -21,3 +21,12 @@ Open `android/` in Android Studio (Giraffe or newer), allow Gradle sync, then ru
 
 ## Cloudflare sync
 See [cloudflare/README.md](cloudflare/README.md). Sync is optional and is not enabled by default. Do not put secrets in the web companion.
+
+
+## Nexora Music web companion
+
+The web directory now includes a responsive music-player interface with YouTube embedded playback, local favourites/library, recent-play tracking, and a mobile-friendly mini-player. Paste a YouTube video URL or 11-character video ID into the search bar to play it. Text searches open YouTube Music search results; in-app catalogue search is not wired up yet.
+
+Playback uses YouTube's official IFrame Player API. It does not extract audio, bypass restrictions, or provide access to a private YouTube Music library. Some videos may disallow embedding or require the user to sign in to YouTube.
+
+Sign-in is a visible but intentionally inactive setup step. A real account system requires an OAuth client ID and a trusted auth backend/session provider. Do not collect Google passwords or place private secrets in `web/config.js`. No sign-in provider is configured in this commit.
