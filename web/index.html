@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131b"><meta name="description" content="Nexora Browser companion">
+<title>Nexora Browser</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="sidebar">
+  <a class="brand" href="#"><span class="brandmark">N</span><span>Nexora</span></a>
+  <p class="eyebrow">WORKSPACE</p>
+  <button class="nav active" data-view="overview">◫ <span>Overview</span></button>
+  <button class="nav" data-view="bookmarks">☆ <span>Bookmarks</span></button>
+  <button class="nav" data-view="history">◷ <span>History</span></button>
+  <button class="nav" data-view="downloads">↓ <span>Downloads</span></button>
+  <div class="side-bottom"><span class="status-dot"></span> Companion ready <small>v0.1 foundation</small></div>
+</aside>
+<main>
+  <header><div><p class="eyebrow">YOUR BROWSING SPACE</p><h1 id="heading">Overview</h1></div><button id="theme" class="icon-btn" aria-label="Toggle theme">◐</button></header>
+  <section class="welcome"><div><span class="pill">BROWSER COMPANION</span><h2>Your web, <em>in sync with you.</em></h2><p>Keep your saved places and browsing workspace organized.</p></div><div class="orb">N</div></section>
+  <section class="stats">
+    <article class="stat"><span>BOOKMARKS</span><strong id="bookmarkCount">0</strong><small>Saved places</small></article>
+    <article class="stat"><span>HISTORY ITEMS</span><strong id="historyCount">0</strong><small>Recent visits</small></article>
+    <article class="stat"><span>DOWNLOADS</span><strong id="downloadCount">0</strong><small>Tracked here</small></article>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><div><p class="eyebrow">LIBRARY</p><h3 id="panelTitle">Quick access</h3></div><button class="primary" id="addBookmark">＋ Add bookmark</button></div>
+    <div class="search"><span>⌕</span><input id="filter" placeholder="Search your saved items…" autocomplete="off"></div>
+    <div id="items" class="items"></div>
+  </section>
+  <footer><span>NEXORA BROWSER</span><span>Web companion · Android browser is a separate app</span></footer>
+</main>
+<dialog id="bookmarkDialog"><form method="dialog" id="bookmarkForm"><div class="panel-head"><h3>Add a bookmark</h3><button class="icon-btn" value="cancel">×</button></div><label>Title<input id="titleInput" required maxlength="80" placeholder="Example: GitHub"></label><label>URL<input id="urlInput" required type="url" placeholder="https://example.com"></label><div class="actions"><button class="ghost" value="cancel">Cancel</button><button class="primary" id="saveBookmark" value="default">Save bookmark</button></div></form></dialog>
+<script src="app.js"></script>
+</body></html>
