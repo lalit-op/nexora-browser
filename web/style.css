@@ -2,3 +2,5 @@
 /* Search result and player refinements */
 .search-track{gap:10px}.result-thumb{width:76px;height:48px;object-fit:cover;border-radius:7px;background:var(--panel2)}.track-add{border:1px solid var(--line);background:var(--panel2);color:var(--accent);border-radius:9px;width:34px;height:34px;font-size:20px;cursor:pointer}#lyricsBtn{border:0;background:none;color:var(--text);font-size:19px;cursor:pointer}
 @media(max-width:760px){.result-thumb{width:60px;height:40px}.search-track{gap:7px}}
+
+.controls .control-active{color:var(--accent)!important}
