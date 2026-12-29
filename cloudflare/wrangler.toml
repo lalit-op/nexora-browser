@@ -1,0 +1,9 @@
+name = "nexora-music"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+[vars]
+FRONTEND_ORIGIN = "https://lalit-op.github.io"
+[[ratelimits]]
+name = "SEARCH_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
