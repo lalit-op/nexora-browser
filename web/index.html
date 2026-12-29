@@ -1,35 +1,14 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10131b"><meta name="description" content="Nexora Browser companion">
-<title>Nexora Browser</title><link rel="stylesheet" href="style.css">
-</head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0b0f"><meta name="description" content="Nexora Music — a web music player"><title>Nexora Music</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<aside class="sidebar">
-  <a class="brand" href="#"><span class="brandmark">N</span><span>Nexora</span></a>
-  <p class="eyebrow">WORKSPACE</p>
-  <button class="nav active" data-view="overview">◫ <span>Overview</span></button>
-  <button class="nav" data-view="bookmarks">☆ <span>Bookmarks</span></button>
-  <button class="nav" data-view="history">◷ <span>History</span></button>
-  <button class="nav" data-view="downloads">↓ <span>Downloads</span></button>
-  <div class="side-bottom"><span class="status-dot"></span> Companion ready <small>v0.1 foundation</small></div>
-</aside>
-<main>
-  <header><div><p class="eyebrow">YOUR BROWSING SPACE</p><h1 id="heading">Overview</h1></div><button id="theme" class="icon-btn" aria-label="Toggle theme">◐</button></header>
-  <section class="welcome"><div><span class="pill">BROWSER COMPANION</span><h2>Your web, <em>in sync with you.</em></h2><p>Keep your saved places and browsing workspace organized.</p></div><div class="orb">N</div></section>
-  <section class="stats">
-    <article class="stat"><span>BOOKMARKS</span><strong id="bookmarkCount">0</strong><small>Saved places</small></article>
-    <article class="stat"><span>HISTORY ITEMS</span><strong id="historyCount">0</strong><small>Recent visits</small></article>
-    <article class="stat"><span>DOWNLOADS</span><strong id="downloadCount">0</strong><small>Tracked here</small></article>
-  </section>
-  <section class="panel">
-    <div class="panel-head"><div><p class="eyebrow">LIBRARY</p><h3 id="panelTitle">Quick access</h3></div><button class="primary" id="addBookmark">＋ Add bookmark</button></div>
-    <div class="search"><span>⌕</span><input id="filter" placeholder="Search your saved items…" autocomplete="off"></div>
-    <div id="items" class="items"></div>
-  </section>
-  <footer><span>NEXORA BROWSER</span><span>Web companion · Android browser is a separate app</span></footer>
-</main>
-<dialog id="bookmarkDialog"><form method="dialog" id="bookmarkForm"><div class="panel-head"><h3>Add a bookmark</h3><button class="icon-btn" value="cancel">×</button></div><label>Title<input id="titleInput" required maxlength="80" placeholder="Example: GitHub"></label><label>URL<input id="urlInput" required type="url" placeholder="https://example.com"></label><div class="actions"><button class="ghost" value="cancel">Cancel</button><button class="primary" id="saveBookmark" value="default">Save bookmark</button></div></form></dialog>
-<script src="app.js"></script>
-</body></html>
+<aside class="sidebar"><a class="brand" href="#"><span class="brandmark">N</span><span>Nexora Music</span></a><div class="side-label">MENU</div><button class="nav active" data-view="home">⌂ <span>Home</span></button><button class="nav" data-view="search">⌕ <span>Explore</span></button><button class="nav" data-view="library">▤ <span>Library</span></button><div class="side-label playlist-label">YOUR MUSIC</div><button class="nav" data-view="liked">♡ <span>Liked songs</span></button><div class="sidebar-bottom"><span class="live-dot"></span> Web player ready <small>Playback via YouTube embed</small></div></aside>
+<main><header><div class="top-search"><span>⌕</span><input id="searchInput" placeholder="Search songs, artists or paste a YouTube link…" autocomplete="off"><button id="searchBtn">Search</button></div><div class="account"><button id="signInBtn" class="sign-in">Sign in</button><button id="themeBtn" class="theme-btn" aria-label="Toggle theme">◐</button></div></header>
+<section id="homeView" class="view"><div class="hero"><div><span class="kicker">YOUR MUSIC, YOUR SPACE</span><h1>Music that<br><em>moves with you.</em></h1><p>Play tracks from YouTube, build your library and keep your favourites close.</p><button class="hero-btn" id="startBtn">▶ &nbsp; Play a track</button></div><div class="hero-art"><div class="disc"><div></div></div><span class="art-note">NEXORA<br> SESSIONS</span></div></div><div class="section-head"><div><span class="kicker">GET STARTED</span><h2>Pick your next track</h2></div></div><div class="quick-grid"><button class="quick-card" data-sample="lofi hip hop radio"><span class="quick-icon">☁</span><b>Lo-fi & chill</b><small>Find a mellow mix</small></button><button class="quick-card" data-sample="Hindi hits official music"><span class="quick-icon">♫</span><b>Hindi hits</b><small>Explore popular songs</small></button><button class="quick-card" data-sample="pop music official audio"><span class="quick-icon">✦</span><b>Pop mix</b><small>Discover new sounds</small></button></div></section>
+<section id="searchView" class="view hidden"><div class="section-head"><div><span class="kicker">DISCOVER</span><h2>Search music</h2><p>Search YouTube in a new tab, then paste a video link here to play it.</p></div></div><div class="search-help"><div class="search-big">⌕</div><h3>Find something you love</h3><p>Use YouTube search, open a song, then paste its URL into the search bar above.</p><button class="outline-btn" id="youtubeSearch">Open YouTube Music search ↗</button></div><div id="searchResults"></div></section>
+<section id="libraryView" class="view hidden"><div class="section-head"><div><span class="kicker">COLLECTION</span><h2>Your library</h2></div></div><div id="libraryList" class="track-list"></div></section>
+<section id="likedView" class="view hidden"><div class="section-head"><div><span class="kicker">FAVOURITES</span><h2>Liked songs</h2></div></div><div id="likedList" class="track-list"></div></section>
+<footer>NEXORA MUSIC <span>Independent web companion · YouTube embedded playback</span></footer></main>
+<div class="player"><div class="now-playing"><div class="cover">♫</div><div class="track-meta"><b id="trackTitle">Nothing playing</b><small id="trackSub">Choose a YouTube video to begin</small></div><button id="likeBtn" title="Like this track">♡</button></div><div class="player-center"><div class="controls"><button id="prevBtn" title="Previous">↶</button><button id="playPause" class="play-button" title="Play or pause">▶</button><button id="nextBtn" title="Next">↷</button></div><div class="progress-row"><span id="elapsed">0:00</span><div class="progress-track"><div id="progressFill"></div></div><span id="duration">--:--</span></div></div><div class="player-right"><span id="playerStatus">READY</span><button id="queueBtn">☷</button></div></div>
+<div id="videoDock" class="video-dock"><div class="video-head"><b>Now playing</b><button id="closeVideo">×</button></div><div id="ytPlayer"></div></div>
+<dialog id="signinDialog"><form method="dialog" id="signinForm"><div class="dialog-head"><div><span class="kicker">NEXORA ACCOUNT</span><h2>Sign in</h2></div><button class="close-dialog" value="cancel">×</button></div><p>Account sign-in needs your own OAuth provider setup. This build does not collect or store your Google password.</p><label>Email<input id="emailInput" type="email" placeholder="you@example.com" autocomplete="email"></label><div class="dialog-actions"><button class="outline-btn" value="cancel">Close</button><button class="hero-btn" id="continueSignIn" value="default">Continue</button></div><small id="authMessage">Authentication is not configured yet. See the setup guide in the repository.</small></form></dialog>
+<script src="config.js"></script><script src="app.js"></script></body></html>
